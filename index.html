@@ -7,70 +7,122 @@
 <meta name="claude:search" content="Personal portfolio of Mahidul Nabin Auritra, an electrical and electronic engineering undergraduate at BUET. It shows projects in signal processing, power systems and circuits, plus leadership roles and contact details, in a minimal single-page layout.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* minimal: left label column, content right; one cobalt accent */
-:root{--bg:#f7f8fa;--ink:#10141c;--mute:#596273;--line:#dfe3ea;--plate:#fff;--accent:#2541c9;--font:"Schibsted Grotesk",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1118;--ink:#e9ecf3;--mute:#9aa3b5;--line:#252b38;--plate:#fff;--accent:#94a7ff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1118;--ink:#e9ecf3;--mute:#9aa3b5;--line:#252b38;--accent:#94a7ff;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}a[href*="youtube"]{color:var(--accent);font-weight:500}a:hover{color:var(--accent);text-decoration-color:currentColor}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-weight:500;text-wrap:balance}
+:root{--bg:#fbfbfd;--band:#f1f3f8;--card:#fff;--ink:#0d1220;--body:#3b4457;--mute:#6a7386;--line:#e3e7ef;--accent:#2a46d0;--soft:#eef1fd;--on:#fff;--shadow:0 1px 2px rgba(16,24,48,.04),0 12px 32px -16px rgba(16,24,48,.14);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0f16;--band:#090b11;--card:#131824;--ink:#eef1f8;--body:#c3cadb;--mute:#8d97ac;--line:#252c3c;--accent:#93a6ff;--soft:#1a2138;--on:#0c0f16;--shadow:0 12px 32px -18px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0f16;--band:#090b11;--card:#131824;--ink:#eef1f8;--body:#c3cadb;--mute:#8d97ac;--line:#252c3c;--accent:#93a6ff;--soft:#1a2138;--on:#0c0f16;--shadow:0 12px 32px -18px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--body);font:400 16.5px/1.7 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{color:var(--ink);font-weight:600;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px}
+.mark{color:var(--accent);display:flex;flex:none}
+nav div{display:flex;gap:26px;overflow-x:auto;font-size:14px;scrollbar-width:none}
+nav a{text-decoration:none;color:var(--mute);white-space:nowrap}nav a:hover{color:var(--ink)}
+
+header{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;padding:104px 0 112px}
+header img{width:232px;height:232px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line),0 0 0 12px var(--card),var(--shadow);margin-right:12px}
+h1{font-size:clamp(44px,7.4vw,80px);line-height:1.02;letter-spacing:-.045em}
+.lede{margin-top:24px;font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:30em;line-height:1.55}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.links a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.links a:first-child{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.links a:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+.links a:first-child:hover{background:var(--accent);border-color:var(--accent);color:var(--on)}
+
+main section{padding:104px 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+main section:nth-of-type(even){background:var(--band);box-shadow:0 0 0 100vmax var(--band)}
+.head{font-size:clamp(32px,4.4vw,44px);letter-spacing:-.035em;line-height:1.12;margin-bottom:48px}
+.head::before{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--accent);margin-bottom:20px}
+.sub{font-size:16px;font-weight:500;color:var(--mute);margin:-32px 0 36px}
+
+.hello{font-size:clamp(28px,4.2vw,44px);line-height:1.2;letter-spacing:-.03em;font-weight:500;color:var(--ink);max-width:20em;text-wrap:balance}
+.intro{max-width:38em;margin-top:28px;font-size:18px}
+.off{margin:72px 0 20px;font-size:18px}
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tiles li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.tiles svg{display:block;width:44px;height:44px;padding:8px;border-radius:12px;background:var(--soft);color:var(--accent);margin-bottom:24px}
+.tiles h3{font-size:17px;line-height:1.35;margin-bottom:8px}.tiles p{font-size:14.5px;color:var(--mute);line-height:1.6}
+.closing{max-width:34em;margin-top:64px;font-size:22px;line-height:1.55;color:var(--ink);border-left:3px solid var(--accent);padding-left:24px}
+.closing+p{margin-top:24px;color:var(--mute)}
+
+.project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:44px;box-shadow:var(--shadow)}
+.project+.project{margin-top:40px}
+.project h3{font-size:clamp(21px,2.6vw,28px);line-height:1.28;letter-spacing:-.022em;max-width:28em}
+.meta{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.55}
+.figs{display:flex;gap:16px;margin:28px 0 8px}
+.figs figure{min-width:0;display:flex;flex-direction:column}
+.zoom{flex:1;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:zoom-in;overflow:hidden;transition:border-color .2s}
+.zoom:hover{border-color:var(--accent)}
+.zoom img{display:block;max-width:100%;height:auto}
+.figs:has(img[src$="clip-scope.jpg"]),.figs:has(img[src$="heat-before.jpg"]){max-width:620px}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.desc{max-width:46em;margin-top:24px}.desc p{margin-top:14px}
+.desc h4{font-size:15px;margin-top:32px}
+.desc ul{list-style:none;margin-top:8px}
+.desc li{position:relative;padding-left:22px;margin-top:8px}
+.desc li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.desc b{font-weight:600;color:var(--ink)}
+.desc p:has(>.btn){margin-top:28px}
+
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:220px 1fr;gap:4px 32px;padding:0 0 36px}
+.rows li:last-child{padding-bottom:0}
+.rows time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
+.rows li>div{position:relative;border-left:1px solid var(--line);padding-left:32px;margin-bottom:-36px;padding-bottom:36px}
+.rows li:last-child>div{margin-bottom:0;padding-bottom:0}
+.rows li>div::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
+.rows h3{font-size:19px;line-height:1.4}.rows p{font-size:15px;color:var(--mute)}
+
+.award{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 48px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;box-shadow:var(--shadow)}
+.award+.award{display:block;margin-top:24px}
+.award h3{font-size:21px;line-height:1.35;letter-spacing:-.01em}.award .meta+p{margin-top:16px}.award+.award p{max-width:44em}
+
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+dl div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+dt{font-weight:600;color:var(--ink);margin-bottom:10px}dd{font-size:15px;line-height:1.7}
+
+footer{padding:112px 0 72px;border-top:1px solid var(--line);text-align:center}
+footer h2{font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;line-height:1.1}
+footer .links{justify-content:center}
+dialog{margin:auto;border:0;border-radius:12px;background:#fff;padding:10px;width:min(96vw,1300px);max-height:92vh}
+dialog::backdrop{background:rgba(8,10,16,.86)}dialog img{display:block;width:100%;height:auto;cursor:zoom-out}
+
+@media (max-width:860px){
+.tiles{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}.award{grid-template-columns:1fr}}
+@media (max-width:680px){
+header{grid-template-columns:1fr;gap:40px;padding:56px 0 72px}
+header img{order:-1;width:136px;height:136px;margin-left:8px;box-shadow:0 0 0 1px var(--line),0 0 0 8px var(--card),var(--shadow)}
+main section{padding:72px 0}
+.wrap{padding:0 18px}
+.mark{display:none}nav{justify-content:center}nav div{gap:18px;font-size:13px}
+.project{padding:22px 18px;border-radius:16px}.project+.project{margin-top:24px}
+.figs{flex-direction:column}
+.award{padding:22px 18px}
+.rows li{grid-template-columns:1fr}.rows li>div{margin:0;padding:0 0 0 24px}.rows time{padding-left:24px}
+.closing{font-size:19px;padding-left:18px}
+.tiles{gap:12px}.tiles li{padding:18px}}
+@media (max-width:420px){.tiles{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;font-size:15px}
-nav div{display:flex;gap:24px}nav a{text-decoration:none;color:var(--mute)}
-.mark{color:var(--accent);display:flex}
-header{padding:80px 0 72px}
-header img{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin-bottom:40px}
-h1{font-size:clamp(44px,8.6vw,96px);line-height:1.02;letter-spacing:-.04em;max-width:10em}
-.lede{margin-top:32px;font-size:clamp(19px,2.3vw,24px);line-height:1.5;color:var(--mute);max-width:30em}
-.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;font-weight:500}
-</style>
+<div class="bar"><nav class="wrap"><span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></svg></span><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#honors">Awards</a><a href="#contact">Contact</a></div></nav></div>
 <div class="wrap">
-<nav><span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></svg></span><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div></nav>
 <header>
-<img src="img/portrait.jpg" alt="Portrait of Mahidul Nabin Auritra">
-<h1>Mahidul Nabin Auritra</h1>
+<div><h1>Mahidul Nabin Auritra</h1>
 <p class="lede">Undergrad student in Electrical &amp; Electronic Engineering, BUET. Dhaka, Bangladesh.</p>
-<div class="links"><a href="mailto:2206008@eee.buet.ac.bd">2206008@eee.buet.ac.bd</a><a href="https://www.linkedin.com/in/auritra26" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="links"><a href="mailto:2206008@eee.buet.ac.bd">2206008@eee.buet.ac.bd</a><a href="https://www.linkedin.com/in/auritra26" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<img src="img/portrait.jpg" alt="Portrait of Mahidul Nabin Auritra">
 </header>
-<style>
-section{border-top:1px solid var(--line);padding:72px 0}
-.head{font-size:28px;letter-spacing:-.02em;margin-bottom:48px}.sub{font-size:17px;color:var(--mute);margin:-36px 0 48px}
-.project{margin-bottom:104px}.project:last-child{margin-bottom:0}
-.top{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;margin-bottom:32px}
-.project h3{font-size:clamp(21px,2.4vw,26px);line-height:1.3;letter-spacing:-.022em}
-.meta{color:var(--mute);font-size:14px;margin-top:10px}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:24px 56px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
-.facts b{display:block;font-size:30px;font-weight:500;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
-.facts span{font-size:14px;color:var(--mute)}
-.figs{display:flex;gap:16px;align-items:stretch}
-figure{min-width:0;display:flex;flex-direction:column}
-.zoom{flex:1;display:flex;align-items:center;justify-content:center;background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:12px;cursor:zoom-in}
-.zoom img{display:block;max-width:100%;height:auto}
-figcaption{font-size:14px;color:var(--mute);margin-top:10px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:72px 32px}
-.pair .project{margin:0}.pair h3{font-size:20px}.pair .figs{margin-bottom:24px;height:260px}.pair .zoom{overflow:hidden}.pair .zoom img{max-height:100%;min-height:0}.pair figure{flex:1}
-@media (max-width:760px){.top{grid-template-columns:1fr}.figs{flex-direction:column}.pair{grid-template-columns:1fr}.pair .figs{height:auto;flex-direction:row}.pair .zoom img{max-height:190px}section{padding:56px 0}.project{margin-bottom:80px}header{padding:64px 0 72px}}
-</style>
 <main>
 <section id="about">
-<style>
-.hello{font-size:clamp(28px,4.4vw,46px);line-height:1.25;letter-spacing:-.025em;font-weight:500;max-width:22em}
-.intro{max-width:36em;margin-top:28px;color:var(--mute);font-size:19px}
-.off{margin:72px 0 24px;font-size:19px}
-.tiles{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.tiles li{background:var(--bg);padding:28px 22px}.tiles svg{color:var(--accent);display:block;margin-bottom:28px}
-.tiles h3{font-size:19px;margin-bottom:8px}.tiles p{font-size:15px;color:var(--mute);line-height:1.55}
-.closing{max-width:34em;margin-top:56px;font-size:21px;line-height:1.6}.closing+p{margin-top:20px;color:var(--mute)}
-@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
-@media (max-width:460px){.tiles{grid-template-columns:1fr}}
-</style>
 <h2 class="head">About me</h2>
 <p class="hello">Hey! I like to understand how things work.</p>
 <p class="intro">I'm an undergraduate student of Electrical and Electronic Engineering at Bangladesh University of Engineering and Technology, with a genuine curiosity about technology, a passion for exploring new ideas, and excitement for what the future holds. I love discovering new technologies and exploring how engineering and innovation can shape the world around us.</p>
@@ -90,43 +142,37 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 
 <article class="project">
 <h3>Acoustic Localization and Classification of Honking Vehicles Using a Three-Microphone L-Shaped Array</h3><p class="meta">EEE 312: Digital Signal Processing I Laboratory · Level 3, Term 1 · Team of four</p>
-<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 312: Digital Signal Processing I Laboratory in Level-3, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Built a low-cost acoustic localization and classification system in MATLAB/Octave using three smartphones arranged as a 20 cm L-shaped microphone array at the kerb to identify which vehicle honked, where it was, and when.</p><h4>Key contributions and technical highlights</h4><ul><li>Compensated sample-rate mismatch via log-spectral cross-correlation and aligned unsynchronised phones to 1/16 sample using band-limited GCC-PHAT on a clap with linear drift fitting.</li><li>Extracted tonal time–frequency bins (≥ 10 dB above noise floor on all mics) and localized sources along the lane using near-field SRP-PHAT across all three microphone pairs and harmonics.</li><li>Separated up to three simultaneous horns per frame via W-disjoint orthogonal TF-bin ownership and tracked events into honk segments mapped to azimuth θ, distance, and a 1920-px top-view road image.</li><li>Classified vehicle types (truck, bus, car, motorbike, CNG, rickshaw, bicycle) from harmonic structure and strike cadence, with coherence/SRP reliability flagging.</li><li>Validated on a physics simulator (10/11 honks detected, 0.06 m median position error) and tested on roadside field recordings (~700 BDT prototype cost).</li></ul><p>My part in the team was array design, road mapping and plotting.</p><p><b>Components:</b> 3-mic L-array, MATLAB</p><p><a href="https://www.youtube.com/watch?v=b7V3-SQ89M0" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 <div class="figs"><figure style="flex:1.45"><div class="zoom" tabindex="0"><img src="img/honk-events.jpg" alt="Plot of honk events by position on the road against time"></div><figcaption>Field recording: position of each detected horn over time</figcaption></figure>
 <figure style="flex:1"><div class="zoom" tabindex="0"><img src="img/honk-map.jpg" alt="Spectrogram and SRP-PHAT map over the lane"></div><figcaption>Spectrogram and localisation map</figcaption></figure></div>
+<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 312: Digital Signal Processing I Laboratory in Level-3, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Built a low-cost acoustic localization and classification system in MATLAB/Octave using three smartphones arranged as a 20 cm L-shaped microphone array at the kerb to identify which vehicle honked, where it was, and when.</p><h4>Key contributions and technical highlights</h4><ul><li>Compensated sample-rate mismatch via log-spectral cross-correlation and aligned unsynchronised phones to 1/16 sample using band-limited GCC-PHAT on a clap with linear drift fitting.</li><li>Extracted tonal time–frequency bins (≥ 10 dB above noise floor on all mics) and localized sources along the lane using near-field SRP-PHAT across all three microphone pairs and harmonics.</li><li>Separated up to three simultaneous horns per frame via W-disjoint orthogonal TF-bin ownership and tracked events into honk segments mapped to azimuth θ, distance, and a 1920-px top-view road image.</li><li>Classified vehicle types (truck, bus, car, motorbike, CNG, rickshaw, bicycle) from harmonic structure and strike cadence, with coherence/SRP reliability flagging.</li><li>Validated on a physics simulator (10/11 honks detected, 0.06 m median position error) and tested on roadside field recordings (~700 BDT prototype cost).</li></ul><p>My part in the team was array design, road mapping and plotting.</p><p><b>Components:</b> 3-mic L-array, MATLAB</p><p><a class="btn" href="https://www.youtube.com/watch?v=b7V3-SQ89M0" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 </article>
 
 <article class="project">
 <h3>Contingency Analysis, Overload Mitigation and Transient Stability Analysis of an IEEE-30 Bus System</h3><p class="meta">EEE 306: Power System I Laboratory · Level 3, Term 1 · Team of six</p>
-<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 306: Power System I Laboratory in Level-3, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Conducted (N-1) contingency analysis, overload mitigation, transient stability checks, and dispatch cost analysis on the IEEE 30-bus system in CYME PSAF and ETAP to keep voltages within 95%–105% and line loadings under 100%.</p><h4>Highlights</h4><ul><li>Ranked contingencies via combined voltage/power Performance Index (PI) and branch overloads</li><li>Applied generator re-dispatch, shunt reactance (up to 15 MVAR), and load shedding</li><li>Verified transient stability and rotor damping across 60–120 s fault windows</li><li>Calculated hourly dispatch cost penalties from quadratic generator cost curves</li></ul><h4>Key results</h4><ul><li>Line 1–2: Non-convergent initially; restored via Gen 5 (70 MW) and Gen 8 (60 MW)</li><li>T 4–12 (PI = 35.88) and T 28–27 (PI = 32.23): Mitigated with shunt reactance, re-dispatch and load shedding</li><li>Line 1–3 (PI = 13.84) and Line 2–5 (PI = 12.00): Restored via re-dispatch; Line 1–3 added +$1,333.24/hr vs. T 27–28 (+$261.32/hr)</li></ul><p><b>Tools:</b> CYME PSAF, ETAP</p><p><a href="https://www.youtube.com/watch?v=LgquzcMvW-o" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 <div class="figs"><figure style="flex:.62"><div class="zoom" tabindex="0"><img src="img/bus-diagram.jpg" alt="One line diagram of the IEEE 30-bus system"></div><figcaption>One-line diagram</figcaption></figure>
 <figure style="flex:1.2"><div class="zoom" tabindex="0"><img src="img/bus-ranking.jpg" alt="Bar chart ranking line and transformer outages by performance index"></div><figcaption>Outages ranked by severity</figcaption></figure></div>
+<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 306: Power System I Laboratory in Level-3, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Conducted (N-1) contingency analysis, overload mitigation, transient stability checks, and dispatch cost analysis on the IEEE 30-bus system in CYME PSAF and ETAP to keep voltages within 95%–105% and line loadings under 100%.</p><h4>Highlights</h4><ul><li>Ranked contingencies via combined voltage/power Performance Index (PI) and branch overloads</li><li>Applied generator re-dispatch, shunt reactance (up to 15 MVAR), and load shedding</li><li>Verified transient stability and rotor damping across 60–120 s fault windows</li><li>Calculated hourly dispatch cost penalties from quadratic generator cost curves</li></ul><h4>Key results</h4><ul><li>Line 1–2: Non-convergent initially; restored via Gen 5 (70 MW) and Gen 8 (60 MW)</li><li>T 4–12 (PI = 35.88) and T 28–27 (PI = 32.23): Mitigated with shunt reactance, re-dispatch and load shedding</li><li>Line 1–3 (PI = 13.84) and Line 2–5 (PI = 12.00): Restored via re-dispatch; Line 1–3 added +$1,333.24/hr vs. T 27–28 (+$261.32/hr)</li></ul><p><b>Tools:</b> CYME PSAF, ETAP</p><p><a class="btn" href="https://www.youtube.com/watch?v=LgquzcMvW-o" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 </article>
 
 <article class="project">
 <h3>Design and Implementation of a Dual-Channel Time Division Multiplexed PAM Transmission and Receiver System</h3><p class="meta">EEE 310: Communication System I Laboratory · Level 3, Term 1 · Team of four</p>
-<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 310: Communication System I Laboratory in Level-3, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Designed, simulated, and built a low-power dual-channel Time Division Multiplexed (TDM) Pulse Amplitude Modulation (PAM) transceiver to send two independent analog messages over a single shared channel without signal mixing.</p><h4>Key contributions and technical highlights</h4><ul><li>Drove complementary MOSFET switches (IRF540N and IRF9540N) with a shared triangular wave clock to create alternating time slots with a natural guard interval.</li><li>Multiplexed both PAM channels onto one line via an inverting summing amplifier (uA741).</li><li>Demultiplexed at the receiver using the same clock to eliminate separate synchronization circuitry.</li><li>Restored analog messages using 1 µF hold capacitors, inverting gain stages, and tuned MFB active band-pass filters.</li><li>Verified waveform fidelity in PSpice and on a solderless breadboard using a GW Instek oscilloscope (~0.2 W total power, 986 BDT prototype cost).</li></ul><p><b>Components and tools:</b> uA741 op-amp, IRF540N and IRF9540N MOSFETs, PSpice</p><p><a href="https://www.youtube.com/watch?v=38N-NN5m6Q4" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 <div class="figs"><figure style="flex:.55"><div class="zoom" tabindex="0"><img src="img/tdm-board.jpg" alt="Labelled breadboard circuit"></div><figcaption>The built circuit</figcaption></figure>
 <figure style="flex:1.45"><div class="zoom" tabindex="0"><img src="img/tdm-scope.jpg" alt="Oscilloscope traces of message and reconstructed signals"></div><figcaption>Messages and their reconstructions on the oscilloscope</figcaption></figure></div>
+<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 310: Communication System I Laboratory in Level-3, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Designed, simulated, and built a low-power dual-channel Time Division Multiplexed (TDM) Pulse Amplitude Modulation (PAM) transceiver to send two independent analog messages over a single shared channel without signal mixing.</p><h4>Key contributions and technical highlights</h4><ul><li>Drove complementary MOSFET switches (IRF540N and IRF9540N) with a shared triangular wave clock to create alternating time slots with a natural guard interval.</li><li>Multiplexed both PAM channels onto one line via an inverting summing amplifier (uA741).</li><li>Demultiplexed at the receiver using the same clock to eliminate separate synchronization circuitry.</li><li>Restored analog messages using 1 µF hold capacitors, inverting gain stages, and tuned MFB active band-pass filters.</li><li>Verified waveform fidelity in PSpice and on a solderless breadboard using a GW Instek oscilloscope (~0.2 W total power, 986 BDT prototype cost).</li></ul><p><b>Components and tools:</b> uA741 op-amp, IRF540N and IRF9540N MOSFETs, PSpice</p><p><a class="btn" href="https://www.youtube.com/watch?v=38N-NN5m6Q4" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 </article>
 
 <article class="project">
 <h3>AC Over-Voltage Protection by Clipping High Voltage</h3><p class="meta">EEE 208: Electronic Circuits II Laboratory · Level 2, Term 2 · Team of four</p>
-<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 208: Electronic Circuits II Laboratory in Level-2, Term-2 at Bangladesh University of Engineering and Technology.</p><p>Designed and implemented a hardware-based AC over-voltage protection circuit using a voltage-clipping approach to limit excessive voltage levels and protect connected electronic components.</p><h4>Key contributions and technical highlights</h4><ul><li>Designed and analysed an analog circuit for AC over-voltage protection.</li><li>Utilized a diode-based clipping mechanism to limit excessive voltage.</li><li>Integrated a µA741 operational amplifier, IRF540 N-channel MOSFET, and supporting passive components.</li><li>Analysed circuit behaviour through input and output waveform comparisons.</li><li>Implemented and tested the circuit using a breadboard, signal generator, and DC power supply.</li><li>Focused on practical implementation, circuit performance, and cost-effectiveness.</li></ul><p><b>Components:</b> µA741 op-amp, IRF540 MOSFET, 1N4001 diode</p><p><a href="https://www.youtube.com/watch?v=l5J-pftCZtY" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 <div class="figs"><figure><div class="zoom" tabindex="0"><img src="img/clip-scope.jpg" alt="Oscilloscope traces from the clipping circuit"></div></figure></div>
+<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 208: Electronic Circuits II Laboratory in Level-2, Term-2 at Bangladesh University of Engineering and Technology.</p><p>Designed and implemented a hardware-based AC over-voltage protection circuit using a voltage-clipping approach to limit excessive voltage levels and protect connected electronic components.</p><h4>Key contributions and technical highlights</h4><ul><li>Designed and analysed an analog circuit for AC over-voltage protection.</li><li>Utilized a diode-based clipping mechanism to limit excessive voltage.</li><li>Integrated a µA741 operational amplifier, IRF540 N-channel MOSFET, and supporting passive components.</li><li>Analysed circuit behaviour through input and output waveform comparisons.</li><li>Implemented and tested the circuit using a breadboard, signal generator, and DC power supply.</li><li>Focused on practical implementation, circuit performance, and cost-effectiveness.</li></ul><p><b>Components:</b> µA741 op-amp, IRF540 MOSFET, 1N4001 diode</p><p><a class="btn" href="https://www.youtube.com/watch?v=l5J-pftCZtY" target="_blank" rel="noopener">Watch the demonstration</a></p></div>
 </article>
 <article class="project">
 <h3>A Numerical Study of Heat Distribution and Air Conditioning Efficiency</h3><p class="meta">EEE 212: Numerical Technique Laboratory · Level 2, Term 1 · Team of four</p>
-<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 212: Numerical Technique Laboratory in Level-2, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Developed a 3D numerical simulation to investigate transient heat distribution and cooling dynamics within an enclosed room, analysing the relationship between temperature distribution, air conditioning performance, and electrical energy consumption.</p><p>The project implemented the Finite Difference Method (FDM) to solve the 3D transient heat diffusion equation and model temperature variations throughout the room over time.</p><h4>Key contributions and technical highlights</h4><ul><li>Implemented numerical discretization using FDM to model 3D transient heat diffusion.</li><li>Applied boundary conditions to simulate heat distribution across the room's spatial dimensions.</li><li>Incorporated a dynamically calculated time step based on the Courant–Friedrichs–Lewy (CFL) condition.</li><li>Developed a cooling simulation to visualize temperature distribution and track temperature evolution at specific spatial coordinates.</li><li>Analysed cooling rates and estimated electrical energy consumption and operating costs based on AC power and coefficient of performance (COP).</li></ul><h4>Simulation results</h4><p>For a simulated 10 × 10 × 10 m room, with an initial temperature of 35°C and a target of 20°C:</p><ul><li>Simulated cooling time: 8.59 hours</li><li>Final average room temperature: 20.1°C</li><li>Total heat removed: 18.35 MJ</li><li>Estimated electrical energy consumption: 7.42 kWh</li><li>Estimated operating cost: BDT 51.97</li></ul></div>
 <div class="figs"><figure><div class="zoom" tabindex="0"><img src="img/heat-before.jpg" alt="Simulated room, uniformly hot"></div></figure><figure><div class="zoom" tabindex="0"><img src="img/heat-after.jpg" alt="Simulated room after cooling"></div></figure></div>
+<div class="desc"><p>This project was completed as part of my undergraduate academic coursework for EEE 212: Numerical Technique Laboratory in Level-2, Term-1 at Bangladesh University of Engineering and Technology.</p><p>Developed a 3D numerical simulation to investigate transient heat distribution and cooling dynamics within an enclosed room, analysing the relationship between temperature distribution, air conditioning performance, and electrical energy consumption.</p><p>The project implemented the Finite Difference Method (FDM) to solve the 3D transient heat diffusion equation and model temperature variations throughout the room over time.</p><h4>Key contributions and technical highlights</h4><ul><li>Implemented numerical discretization using FDM to model 3D transient heat diffusion.</li><li>Applied boundary conditions to simulate heat distribution across the room's spatial dimensions.</li><li>Incorporated a dynamically calculated time step based on the Courant–Friedrichs–Lewy (CFL) condition.</li><li>Developed a cooling simulation to visualize temperature distribution and track temperature evolution at specific spatial coordinates.</li><li>Analysed cooling rates and estimated electrical energy consumption and operating costs based on AC power and coefficient of performance (COP).</li></ul><h4>Simulation results</h4><p>For a simulated 10 × 10 × 10 m room, with an initial temperature of 35°C and a target of 20°C:</p><ul><li>Simulated cooling time: 8.59 hours</li><li>Final average room temperature: 20.1°C</li><li>Total heat removed: 18.35 MJ</li><li>Estimated electrical energy consumption: 7.42 kWh</li><li>Estimated operating cost: BDT 51.97</li></ul></div>
 </article>
 </section>
 
-<style>
-.rows{list-style:none}.rows li{display:grid;grid-template-columns:220px 1fr;gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
-.rows li:first-child{padding-top:0}.rows time{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
-.rows h3{font-size:19px}.rows p{color:var(--mute);font-size:15px}
-@media (max-width:620px){.rows li{grid-template-columns:1fr}}
-</style>
 <section id="leadership">
 <h2 class="head">Leadership and activities</h2>
 <ul class="rows">
@@ -138,17 +184,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 </ul>
 </section>
 
-<style>
-dl{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-dl div{margin-bottom:24px}dt{font-weight:600;font-size:15px}dd{color:var(--mute);font-size:15px}
-@media (max-width:760px){dl{grid-template-columns:1fr}}
-</style>
 <section id="honors">
-<style>
-.award{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 48px;align-items:start}.award+.award{display:block;border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
-.award h3{font-size:21px;line-height:1.35}.award .meta+p{margin-top:16px}.award+.award p{max-width:44em}
-@media (max-width:760px){.award{grid-template-columns:1fr}}
-</style>
 <h2 class="head">Honors and awards</h2>
 <article class="award"><div><h3>BEAR Patron (Campus Ambassador) – Certificate of Appreciation</h3><p class="meta">BEAR Summit and National Semiconductor Symposium 2025 (ICT Division / Bangladesh Computer Council / EDGE) · Jul 2025</p>
 <p>Represented Bangladesh University of Engineering and Technology as a BEAR Patron (Campus Ambassador) for the BEAR Summit and National Semiconductor Symposium 2025, promoting student engagement and awareness around national semiconductor initiatives. Awarded a Certificate of Appreciation for outstanding performance.</p></div>
@@ -165,12 +201,6 @@ dl div{margin-bottom:24px}dt{font-weight:600;font-size:15px}dd{color:var(--mute)
 </dl>
 </section>
 </main>
-<style>
-footer{border-top:1px solid var(--line);padding:88px 0 56px}
-footer h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;line-height:1.1}
-dialog{margin:auto;border:0;border-radius:8px;background:#fff;padding:8px;width:min(96vw,1300px);max-height:92vh}
-dialog::backdrop{background:rgba(8,10,16,.85)}dialog img{display:block;width:100%;height:auto;cursor:zoom-out}
-</style>
 <footer id="contact"><h2>Let’s talk.</h2>
 <div class="links"><a href="mailto:2206008@eee.buet.ac.bd">2206008@eee.buet.ac.bd</a><a href="https://www.linkedin.com/in/auritra26" target="_blank" rel="noopener">LinkedIn</a></div></footer>
 </div>
@@ -180,25 +210,5 @@ const box=document.getElementById('box'),big=document.getElementById('big');
 document.querySelectorAll('.zoom').forEach(z=>{z.setAttribute('role','button');const open=()=>{const i=z.querySelector('img');big.src=i.src;big.alt=i.alt;box.showModal()};z.onclick=open;z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
 box.onclick=()=>box.close();
 </script>
-<style>
-/* separation: each section on its own band, each project on its own card */
-:root{--card:#fff;--band:#eef0f5;--line:#d5dae4}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#151a24;--band:#0a0d13;--line:#2b3242}}
-:root[data-theme="dark"]{--card:#151a24;--band:#0a0d13;--line:#2b3242}
-main section{border-top:0;padding:88px 0;box-shadow:0 0 0 100vmax var(--band);background:var(--band);clip-path:inset(0 -100vmax)}
-main section:nth-of-type(odd){box-shadow:0 0 0 100vmax var(--bg);background:var(--bg)}
-.head{font-size:clamp(32px,4.4vw,44px);letter-spacing:-.03em;line-height:1.15;padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:48px}
-.sub{margin:-24px 0 32px}
-.project,.pair .project{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:36px;margin:0 0 40px}
-.project:last-child,.pair .project{margin-bottom:0}
-.pair{gap:40px 32px}
-.tiles li{background:var(--card)}
-@media (max-width:760px){main section{padding:64px 0}.project,.pair .project{padding:20px}.project{margin-bottom:28px}.pair{gap:28px}}
-</style>
-<style>
-.desc{max-width:44em;margin:20px 0 28px}.desc p{margin-top:12px}.desc h4{font-size:16px;font-weight:600;margin-top:24px}
-.desc ul{margin:10px 0 0 20px}.desc li{margin-top:6px}.desc li::marker{color:var(--accent)}.desc b{font-weight:600}
-.project .figs figure{min-width:0}.project .figs:has(img[src$="clip-scope.jpg"]),.project .figs:has(img[src$="heat-before.jpg"]){max-width:620px}
-</style>
 </body>
 </html>
